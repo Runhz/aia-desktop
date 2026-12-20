@@ -1,0 +1,691 @@
+/* ============================================================================
+   素问 — Zero-Jitter Clip-Path Morph & Editorial Transition Choreography
+   ============================================================================ */
+
+/* 1. Compact Ambient Glow & Busy Indicator */
+.outer.is-visible .surface.is-compact::before,
+.outer.is-visible.phase-expanding .surface::before {
+  animation: aia-ambient-glow 6.5s ease-in-out infinite;
+}
+
+.outer.is-visible.phase-expanding .surface.is-panel::before {
+  animation-play-state: paused;
+  transition: filter 180ms ease;
+  filter: opacity(0);
+}
+
+@keyframes aia-ambient-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes aia-badge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The welcome group moves with the panel. Independent delayed entrance
+   transforms would keep the heading and chips moving after the shell stops. */
+/* 3. Message Entrance, Morph-In Bubble & Inline Edit */
+.turn-enter {
+  animation: aia-turn-rise 260ms var(--ease-spring) both;
+}
+
+.turn-morph-in .message-bubble {
+  transform-origin: bottom right;
+  animation: aia-bubble-land 280ms var(--ease-spring) 130ms both;
+}
+
+@keyframes aia-turn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aia-bubble-land {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 4. Attachment & Quote Chips Entrance */
+.quote-chip,
+.attachment-thumb {
+  animation: aia-chip-in 220ms var(--ease-spring) both;
+}
+
+@keyframes aia-chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 5. Organic Ink Wave Typing Indicator + Streaming Caret */
+.ink-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 2px;
+}
+
+.ink-wave i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: aia-ink-pulse 1.05s ease-in-out infinite;
+}
+
+.ink-wave i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.ink-wave i:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes aia-ink-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0) scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.08);
+  }
+}
+
+.streaming-caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 3px;
+  vertical-align: -2px;
+  border-radius: 3px;
+  background: var(--accent);
+  animation: aia-caret-breathe 900ms ease-in-out infinite;
+}
+
+@keyframes aia-caret-breathe {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scaleY(0.82);
+  }
+}
+
+/* 6. Frameless Thinking Active Shimmer & Orbit */
+.thinking-orb {
+  display: inline-grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.thinking-block.is-active .thinking-orb {
+  animation: aia-orb-spin 2.2s linear infinite;
+}
+
+.thinking-block.is-active .thinking-label {
+  background: linear-gradient(
+    110deg,
+    var(--accent) 20%,
+    var(--ink-primary) 48%,
+    var(--accent) 76%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aia-text-shimmer 1.8s linear infinite;
+}
+
+@keyframes aia-orb-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aia-text-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* 7. History Drawer Slide-In & Slide-Out */
+.drawer-backdrop {
+  animation: aia-fade-in 180ms ease-out both;
+}
+
+.drawer-backdrop.is-closing {
+  animation: aia-fade-out 190ms ease-in both;
+}
+
+.history-drawer {
+  animation: aia-drawer-slide 250ms var(--ease-spring) both;
+}
+
+.history-drawer.is-closing {
+  animation: aia-drawer-slide-out 190ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.history-row {
+  animation: aia-row-slide 220ms var(--ease-spring) both;
+  animation-delay: calc(min(var(--stagger, 0), 12) * 18ms);
+}
+
+@keyframes aia-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aia-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes aia-drawer-slide {
+  from {
+    opacity: 0.6;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aia-drawer-slide-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+}
+
+@keyframes aia-row-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 8. Layered Settings Overlay, Tab Switch, Popovers, Lightbox, Pill */
+.settings-overlay {
+  animation: aia-sheet-rise 260ms var(--ease-spring) both;
+}
+
+.settings-overlay.is-closing {
+  pointer-events: none;
+  animation: aia-sheet-exit 190ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.settings-tab-panel {
+  animation: aia-tab-fade 200ms var(--ease-spring) both;
+}
+
+@keyframes aia-sheet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aia-sheet-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes aia-tab-fade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.popover-card {
+  transform-origin: bottom left;
+  animation: aia-popover-spring 190ms var(--ease-spring) both;
+}
+
+.popover-card.is-closing {
+  pointer-events: none;
+  animation: aia-popover-close 145ms ease-in both;
+}
+
+@keyframes aia-popover-spring {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aia-popover-close {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(5px) scale(0.95);
+  }
+}
+
+.lightbox-backdrop {
+  animation: aia-fade-in 160ms ease-out both;
+}
+
+.lightbox-frame {
+  animation: aia-zoom-in 220ms var(--ease-spring) both;
+}
+
+@keyframes aia-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.selection-pill-bar {
+  animation: aia-pill-pop 180ms var(--ease-spring) both;
+}
+
+@keyframes aia-pill-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 9. Search Armed Ripple Ring */
+.tool-pill.is-search-armed::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+  animation: aia-search-ripple 1.6s ease-out infinite;
+}
+
+@keyframes aia-search-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
+/* 10. Undo Toast + Live 10s Countdown Bar */
+.undo-toast {
+  animation: aia-toast-slide 220ms var(--ease-spring) both;
+}
+
+.undo-progress {
+  animation: aia-undo-countdown 10s linear forwards;
+}
+
+@keyframes aia-toast-slide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aia-undo-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* 11. Copy Checkmark Stroke Draw */
+.icon-check-draw path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: aia-check-draw 260ms var(--ease-out) both;
+}
+
+@keyframes aia-check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 11.5. Lockstep Liquid Container Morph & Editorial Interior Choreography */
+.outer:is(.phase-expanding,.phase-collapsing):not(.is-returning) {
+  --ease-morph: cubic-bezier(.36,0,.24,1);
+}
+.phase-expanding .panel-clip {
+  animation: aia-clip-open 380ms var(--ease-morph) both;
+}
+.screen-toggle svg { grid-area: 1 / 1; }
+.screen-toggle[aria-pressed="false"] svg:last-child,
+.screen-toggle[aria-pressed="true"] svg:first-child { opacity: 0; }
+/* Keep the expand glyph through the native resize, then blend it in place. */
+.phase-widening .screen-toggle svg:first-child { animation: jelly-fade 115ms 45ms reverse both; }
+.phase-widening .screen-toggle svg:last-child { animation: jelly-fade 115ms 45ms both; }
+
+/* Leave the original hint in the fading capsule until the new one starts moving. */
+.phase-expanding .panel-clip .composer-input:placeholder-shown {
+  animation: jelly-fade 95ms ease-in both;
+}
+.outer.phase-expanding .compact-layer .composer-input:not(:placeholder-shown),
+.outer.phase-collapsing .compact-layer .composer-input {
+  opacity: 0;
+}
+.phase-expanding .panel-fade > :is(.panel,.attachments-strip),
+.phase-expanding .panel-clip .composer-toolbar {
+  animation: jelly-fade 205ms ease-out 125ms both;
+}
+.phase-expanding .panel-clip .composer-wrap {
+  animation: editor-chrome 210ms ease-out 90ms both;
+}
+.phase-collapsing .panel-clip .composer-wrap {
+  animation: editor-chrome 150ms ease-in reverse both;
+}
+@keyframes editor-chrome {
+  from { background-color: transparent; border-color: transparent; box-shadow: none; }
+}
+.phase-expanding .compact-layer {
+  animation: jelly-fade 95ms ease-out reverse both;
+}
+.phase-collapsing .panel-clip {
+  animation: aia-clip-close 330ms var(--ease-morph) both;
+}
+.phase-collapsing .panel-fade > :is(.panel,.attachments-strip) {
+  animation: jelly-fade 130ms ease-in reverse both;
+}
+.phase-collapsing .panel-clip .composer-toolbar {
+  animation: jelly-fade 75ms ease-in reverse both;
+}
+.phase-collapsing .compact-layer {
+  animation: jelly-fade 130ms ease-out 185ms both;
+}
+
+/* The native resize is hidden until this frame matches the normal panel. */
+.outer.is-fullscreen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  container-type: size;
+  overflow: hidden;
+  display: flex;
+  background: var(--bg-canvas);
+}
+.is-fullscreen .surface { display: none; }
+.is-fullscreen:is(.phase-widening,.phase-narrowing) {
+  box-shadow: var(--shadow-panel);
+}
+.is-fullscreen .panel-clip {
+  position: relative;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0;
+}
+.is-fullscreen .panel-header {
+  height: clamp(46px, 7cqh, 64px);
+  padding-left: clamp(14px, 2.5cqw, 40px);
+  padding-right: clamp(10px, 2.25cqw - .125px, 40px);
+  -webkit-app-region: no-drag;
+}
+.is-fullscreen .transcript-content,
+.is-fullscreen .settings-sheet { width: min(100%, 820px); margin-inline: auto; }
+.is-fullscreen .panel-clip .composer-wrap,
+.is-fullscreen .attachments-strip {
+  width: min(840px, 100% - 20px);
+  margin-inline: auto;
+}
+.is-fullscreen .panel-clip .composer-wrap {
+  margin-bottom: clamp(10px, 5cqh - 18.3px, 40px);
+  padding: clamp(7px, 1.5cqw, 14px) clamp(9px, 2cqw, 18px)
+    clamp(6px, 1.4cqw - .35px, 14px) clamp(12px, 2.5cqw, 18px);
+}
+.is-fullscreen .empty { gap: clamp(10px, 2cqh - 1.32px, 19px); min-height: 265px; }
+.is-fullscreen .empty h2 { font-size: clamp(20px, 1.4cqw + 13.65px, 32px); }
+.is-fullscreen .empty p { font-size: clamp(12.5px, .32cqw + 11px, 15px); }
+.is-fullscreen .starter-chip { padding-inline: clamp(14px, 2.5cqw, 20px); }
+
+.toast-error {
+  animation: aia-toast-pop 240ms var(--ease-spring) both;
+}
+
+.edit-inline {
+  animation: aia-fade-in 160ms ease-out both;
+}
+
+@keyframes aia-clip-open {
+  from {
+    clip-path: inset(var(--clip-top, 518px) var(--clip-side, 44px) 0px var(--clip-side, 44px) round var(--clip-r, 23px));
+  }
+  to {
+    clip-path: inset(0px 0px 0px 0px round 21px);
+  }
+}
+
+@keyframes aia-clip-close {
+  from {
+    clip-path: inset(0px 0px 0px 0px round 21px);
+  }
+  to {
+    clip-path: inset(var(--clip-top, 518px) var(--clip-side, 44px) 0px var(--clip-side, 44px) round var(--clip-r, 23px));
+  }
+}
+
+@keyframes aia-toast-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 12. Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0ms !important;
+  animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-delay: 0ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.composer-spark-badge{touch-action:none}
+.composer-spark-badge.is-press-charging{background-color:var(--accent-soft)}
+/* One continuous 48px circle at both sides of the native handoff. */
+:is(.phase-jelly-opening,.phase-jelly-closing) :is(.surface,.panel-clip) {
+  transition:none !important;
+  transform-origin: 0 0;
+  will-change:transform;
+  animation:orb-panel 370ms cubic-bezier(.32,.12,.2,1) 35ms both;
+}
+.phase-jelly-closing :is(.surface,.panel-clip) {
+  animation:orb-panel 320ms cubic-bezier(.68,0,.68,.88) reverse both;
+}
+@keyframes orb-panel {
+  from {
+    transform:translate3d(calc(var(--jelly-ox) - 24px),calc(var(--jelly-oy) - 24px),0) scale(.106195,.084806);
+    border-radius:50%;
+  }
+  to { transform:translate3d(0,0,0) scale(1,1); border-radius:22px; }
+}
+.handoff-mark {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  left:calc(86px + var(--jelly-ox));
+  top:calc(50px + var(--jelly-oy));
+  width:24px;
+  height:24px;
+  color:var(--accent);
+  z-index:4;
+  pointer-events:none;
+  animation:jelly-fade 115ms ease-in 40ms reverse both;
+}
+.phase-jelly-closing .handoff-mark { animation:jelly-fade 120ms ease-out 200ms both; }
+.phase-jelly-opening .panel-fade { animation:jelly-fade 210ms 155ms both; }
+.phase-jelly-closing .panel-fade { animation:jelly-fade 155ms reverse both; }
+@keyframes jelly-fade { from{opacity:0} to{opacity:1} }
+
+.empty p { text-wrap: balance; }
+.phase-absorbing {
+  --merge: 420ms cubic-bezier(.36,.12,.2,1) 35ms both;
+}
+.phase-absorbing .surface {
+  transition:none;
+  background:var(--bg-canvas);
+  animation:water-merge var(--merge);
+}
+@keyframes water-merge {
+  from { clip-path:inset(calc(100% - 48px) calc(50% - 24px) 0 round 24px); }
+  to { clip-path:inset(-1px -1px -1px round 24px); }
+}
+.phase-absorbing .composer-spark-badge {
+  animation:mark-glide var(--merge);
+}
+@keyframes mark-glide {
+  from { transform:translate3d(var(--mark-travel),0,0) scale(1.41); }
+  to { transform:translate3d(0,0,0) scale(1); }
+}
+.phase-absorbing .compact-layer :is(.composer-compact-row > :not(.composer-spark-badge),.attachments-strip,.selection-strip) {
+  animation:jelly-fade 175ms ease-out 255ms both;
+}
+.phase-docking :is(.surface,.compact-layer) { transition:none; }
+.pin-toggle svg { transition: transform 170ms var(--ease-spring); }
+.pin-toggle:active svg { transform: scale(.88) rotate(-10deg); }
+.pin-toggle[aria-pressed='true'] svg { animation: aia-pin-set 210ms ease-out; }
+@keyframes aia-pin-set {
+  from { transform: translateY(-2px) rotate(-9deg); }
+  65% { transform: translateY(1px); }
+  to { transform: none; }
+}
+
+/* Limit paint invalidation to the moving shell and clipped content. */
+.outer { contain: layout paint; }
+.outer.is-parked { visibility: hidden; }
+.phase-expanding .surface, .phase-collapsing .surface,
+.phase-widening .surface, .phase-narrowing .surface {
+  will-change: transform;
+}
+:is(.phase-expanding,.phase-collapsing) :is(.panel,.composer-toolbar) {
+  will-change: opacity;
+}
+
+.phase-collapsing .compact-layer { pointer-events: none; }
+
+/* Match the window glide so the shell and its contents land together. */
+.outer.is-returning {
+  --ease-morph: cubic-bezier(.333333, 0, .666667, 1);
+  pointer-events: none;
+}
+.outer.is-returning .surface {
+  transition-duration: 420ms, 420ms, 420ms, 420ms, 420ms, 180ms, 220ms;
+}
+.outer.is-returning .panel-clip { animation-duration: 420ms; }
+.outer.is-returning .panel-fade > .panel { animation-duration: 180ms; }
+.outer.is-returning .compact-layer {
+  animation-duration: 190ms;
+  animation-delay: 220ms;
+}

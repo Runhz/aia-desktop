@@ -1,0 +1,30 @@
+[package]
+name="suwen"
+version="1.0.0"
+edition="2021"
+[build-dependencies]
+tauri-build="2"
+[dependencies]
+webview2-com = "0.39.1"
+windows-core = "0.62.2"
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+tokio-util = "0.7"
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json", "gzip"] }
+uuid = { version = "1", features = ["v4"] }
+base64 = "0.22"
+aes-gcm = "0.10"
+sha2 = "0.10"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_Graphics_Gdi", "Win32_Security_Cryptography", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_Registry", "Win32_UI_Shell", "Win32_System_Threading"] }
+[features]
+default=["custom-protocol"]
+custom-protocol=["tauri/custom-protocol"]
+[profile.release]
+strip=true
+opt-level="s"

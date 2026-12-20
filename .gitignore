@@ -1,18 +1,18 @@
-/base/
-/assembly/
-/staged/
-/search-dev/
-/downloads/
-/node_modules/
-__pycache__/
-*.py[cod]
-*.asar
-*.zip
-*.exe
+# Dependencies & build outputs
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Debug recordings & temp files
+*.mp4
+.tmp-*
 *.log
-*.bak
+
+# Environment & secrets
 .env
 .env.*
-provider.json
+
+# OS artifacts
 .DS_Store
 Thumbs.db

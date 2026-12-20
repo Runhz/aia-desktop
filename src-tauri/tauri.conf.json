@@ -1,0 +1,31 @@
+{
+  "productName": "素问",
+  "identifier": "com.aia.desktop.studio",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "素问",
+        "width": 648,
+        "height": 640,
+        "transparent": true,
+        "decorations": false,
+        "shadow": false,
+        "resizable": false,
+        "visible": false,
+        "focus": false,
+        "skipTaskbar": true, "dragDropEnabled": false,
+        "additionalBrowserArgs": "--disable-features=WebGPU,HardwareMediaKeyHandling,MediaRouter"
+      }
+    ]
+  },
+  "bundle": {
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+:root {
+  color-scheme: light;
+  --font-sans: 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif;
+  --font-serif: Georgia, 'Noto Serif SC', 'Songti SC', 'Microsoft YaHei UI', serif;
+  --font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+
+  /* Light Theme — 宣纸陶土 */
+  --bg-canvas: #FAF7F2;
+  --bg-elevated: #FFFDF9;
+  --bg-recessed: #F2ECE2;
+  --bg-hover: #ECE3D5;
+  --bg-active: #E4D7C5;
+  --bg-user-bubble: #EFE6D9;
+  --bg-math: #F4EEE4;
+  --bg-code: #F3EDE3;
+  --bg-code-header: #EAE1D3;
+  --bg-scrim: rgba(38, 30, 24, 0.28);
+
+  --border-subtle: rgba(56, 39, 26, 0.10);
+  --border-strong: rgba(56, 39, 26, 0.20);
+  --border-inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+
+  --ink-primary: #261E18;
+  --ink-secondary: #6E5D4F;
+  --ink-muted: #9A897A;
+  --ink-on-accent: #FFFDF9;
+
+  --accent: #A64B33;
+  --accent-hover: #8D3C27;
+  --accent-soft: rgba(166, 75, 51, 0.11);
+  --accent-ring: rgba(166, 75, 51, 0.24);
+  --accent-glow: rgba(166, 75, 51, 0.16);
+
+  --success: #2F7A54;
+  --success-soft: rgba(47, 122, 84, 0.12);
+  --danger: #A6362B;
+  --danger-soft: rgba(166, 54, 43, 0.11);
+
+  --shadow-capsule:
+    0 1px 2px rgba(42, 29, 19, 0.08),
+    0 8px 22px -4px rgba(42, 29, 19, 0.14),
+    var(--border-inner-highlight);
+  --shadow-panel:
+    0 2px 6px rgba(42, 29, 19, 0.08),
+    0 12px 26px -6px rgba(42, 29, 19, 0.20),
+    var(--border-inner-highlight);
+  --shadow-popover:
+    0 4px 12px rgba(42, 29, 19, 0.10),
+    0 14px 32px -6px rgba(42, 29, 19, 0.18);
+  --shadow-composer: 0 2px 8px rgba(42, 29, 19, 0.06);
+  --shadow-composer-focus: 0 3px 14px rgba(42, 29, 19, 0.10);
+
+  --scrollbar-thumb: rgba(110, 93, 79, 0.26);
+  --scrollbar-thumb-hover: rgba(110, 93, 79, 0.44);
+
+  /* Syntax Highlighting — Warm Paper */
+  --hl-text: #2F2620;
+  --hl-comment: #938373;
+  --hl-keyword: #A64B33;
+  --hl-string: #3D6B4A;
+  --hl-number: #9A5E1A;
+  --hl-func: #3A5E82;
+  --hl-type: #7D4971;
+  --hl-attr: #855A2B;
+  --hl-addition: #2F7A54;
+  --hl-deletion: #A6362B;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-morph: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Dark Theme — 暖炭胡桃 */
+  --bg-canvas: #1A1715;
+  --bg-elevated: #231F1C;
+  --bg-recessed: #2B2622;
+  --bg-hover: #332D28;
+  --bg-active: #3D352F;
+  --bg-user-bubble: #2F2924;
+  --bg-math: #231F1B;
+  --bg-code: #211D1A;
+  --bg-code-header: #2B2521;
+  --bg-scrim: rgba(10, 8, 7, 0.52);
+
+  --border-subtle: rgba(246, 238, 228, 0.09);
+  --border-strong: rgba(246, 238, 228, 0.18);
+  --border-inner-highlight: inset 0 1px 0 rgba(255, 248, 238, 0.06);
+
+  --ink-primary: #EFE8DF;
+  --ink-secondary: #B0A395;
+  --ink-muted: #7C7064;
+  --ink-on-accent: #FFFBF7;
+
+  --accent: #D97859;
+  --accent-hover: #E58A6C;
+  --accent-soft: rgba(217, 120, 89, 0.16);
+  --accent-ring: rgba(217, 120, 89, 0.30);
+  --accent-glow: rgba(217, 120, 89, 0.22);
+
+  --success: #62BA89;
+  --success-soft: rgba(98, 186, 137, 0.15);
+  --danger: #E0786C;
+  --danger-soft: rgba(224, 120, 108, 0.15);
+
+  --shadow-capsule:
+    0 2px 5px rgba(0, 0, 0, 0.32),
+    0 10px 26px -4px rgba(0, 0, 0, 0.48),
+    var(--border-inner-highlight);
+  --shadow-panel:
+    0 4px 10px rgba(0, 0, 0, 0.36),
+    0 12px 28px -6px rgba(0, 0, 0, 0.52),
+    var(--border-inner-highlight);
+  --shadow-popover:
+    0 6px 18px rgba(0, 0, 0, 0.38),
+    0 16px 36px -6px rgba(0, 0, 0, 0.56);
+  --shadow-composer: 0 2px 10px rgba(0, 0, 0, 0.24);
+  --shadow-composer-focus: 0 4px 16px rgba(0, 0, 0, 0.34);
+
+  --scrollbar-thumb: rgba(239, 232, 223, 0.18);
+  --scrollbar-thumb-hover: rgba(239, 232, 223, 0.34);
+
+  /* Syntax Highlighting — Warm Charcoal */
+  --hl-text: #EAE2D8;
+  --hl-comment: #7E7266;
+  --hl-keyword: #E88B6E;
+  --hl-string: #90C299;
+  --hl-number: #E3B36F;
+  --hl-func: #84B2DB;
+  --hl-type: #CCA0C6;
+  --hl-attr: #D8A677;
+  --hl-addition: #77C496;
+  --hl-deletion: #E68277;
+}
+
+/* Optional Espresso Dark code cards inside Light theme */
+[data-theme='light'][data-code-theme='dark'] {
+  --bg-code: #211D1A;
+  --bg-code-header: #2B2521;
+  --hl-text: #EAE2D8;
+  --hl-comment: #887B6E;
+  --hl-keyword: #E88B6E;
+  --hl-string: #90C299;
+  --hl-number: #E3B36F;
+  --hl-func: #84B2DB;
+  --hl-type: #CCA0C6;
+  --hl-attr: #D8A677;
+  --hl-addition: #77C496;
+  --hl-deletion: #E68277;
+}

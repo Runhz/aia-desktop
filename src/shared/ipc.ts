@@ -1,0 +1,37 @@
+export const IPC = {
+  windowMode: 'aia:window-mode',
+  windowState: 'aia:window-state',
+  setPassthrough: 'aia:set-passthrough',
+  setAlwaysOnTop: 'aia:set-always-on-top',
+  warmup: 'aia:warmup',
+  collapse: 'aia:collapse',
+  reveal: 'aia:reveal',
+  selection: 'aia:selection',
+  capture: 'aia:capture',
+  maintenanceCheck: 'aia:maintenance-check',
+  confirmMaintenance: 'aia:confirm-maintenance',
+
+  listSessions: 'aia:list',
+  loadSession: 'aia:load',
+  renameSession: 'aia:rename',
+  pinSession: 'aia:pin',
+  removeSession: 'aia:remove',
+  undoRemove: 'aia:undo-remove',
+
+  getConfig: 'aia:config',
+  saveProfile: 'aia:save-profile',
+  deleteProfile: 'aia:delete-profile',
+  selectProfile: 'aia:select-profile',
+  savePreferences: 'aia:save-preferences',
+  saveSearchKey: 'aia:save-search-key',
+  listModels: 'aia:models',
+  testConnection: 'aia:test-connection',
+  importLegacy: 'aia:import-legacy',
+
+  send: 'aia:send',
+  replay: 'aia:replay',
+  stop: 'aia:stop',
+  copyText: 'aia:copy',
+  openExternal: 'aia:external',
+  stream: 'aia:stream'
+} as const

@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "activeProfileId": "deepseek-official",
+  "profiles": [
+    {
+      "id": "deepseek-official",
+      "name": "DeepSeek 官方",
+      "protocol": "openai",
+      "baseUrl": "https://api.deepseek.com",
+      "model": "deepseek-chat",
+      "supportsImages": false,
+      "supportsThinking": true,
+      "favoriteModels": [
+        "deepseek-chat",
+        "deepseek-reasoner"
+      ]
+    }
+  ],
+  "theme": "system",
+  "codeTheme": "paper",
+  "thinkingLevel": "low",
+  "translateStyle": "standard",
+  "fastTranslateRef": false,
+  "orbAlwaysOnTop": true,
+  "reducedMotionOverride": false,
+  "selectionActions": [
+    {
+      "id": "ask",
+      "label": "随心问",
+      "prompt": "",
+      "kind": "ask",
+      "autoSend": false
+    },
+    {
+      "id": "explain",
+      "label": "讲懂",
+      "prompt": "请解释这段选区在说什么，再从关键概念和底层直觉逐步讲清楚，必要时给一个直观小例子。",
+      "kind": "explain",
+      "autoSend": true
+    },
+    {
+      "id": "translate",
+      "label": "翻译",
+      "prompt": "",
+      "kind": "translate",
+      "autoSend": true
+    },
+    {
+      "id": "summarize",
+      "label": "提炼要点",
+      "prompt": "请用结构化要点提炼这段选区的核心结论、关键依据和可执行的注意事项，尽量精炼清晰。",
+      "kind": "custom",
+      "autoSend": true
+    }
+  ]
+}
